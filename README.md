@@ -8,6 +8,20 @@ Three games on Capcom’s CPS-3 arcade hardware have been played on a physical A
 | --- | --- | --- |
 | ![New Generation wolf card](docs/images/cps3sf1.png) | ![Red Earth wolf card](docs/images/cps3re.png) | ![3rd Strike wolf card](docs/images/cps3sf3.png) |
 
+## Pocket screenshots
+
+### Street Fighter III: 3rd Strike — Fight for the Future
+
+| Title screen | Alex vs. Dudley | Gameplay |
+| --- | --- | --- |
+| ![3rd Strike title screen](docs/screenshots/20261209_073628.png) | ![Alex and Dudley on the versus screen](docs/screenshots/20261209_073326.png) | ![Alex and Dudley fighting](docs/screenshots/20261209_073349.png) |
+
+### Red Earth
+
+| Title screen | Character select | Gameplay |
+| --- | --- | --- |
+| ![Red Earth title screen](docs/screenshots/20261209_073805.png) | ![Leo on the character selection screen](docs/screenshots/20261209_073818.png) | ![Leo fighting Hauzer](docs/screenshots/20261209_073839.png) |
+
 ## Install
 
 1. Download **EmDav-CPS3-Pocket-v0.1.0.zip** from [Releases](https://github.com/emdavfpga-code/openFPGA-CPS3/releases). Extract it on your computer.
