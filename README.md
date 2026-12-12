@@ -1,6 +1,6 @@
 # Capcom CPS-3 for Analogue Pocket
 
-**v0.2.0 · Pocket port by EmDav**
+**v0.3.0 · Pocket port by EmDav**
 
 All six games on Capcom's CPS-3 arcade hardware, played on a physical Analogue Pocket. Each game has its own entry under **Arcade**, and all six are also available from one launcher under **Arcade Multi → Capcom CPS 3**.
 
@@ -12,7 +12,12 @@ All six games on Capcom's CPS-3 arcade hardware, played on a physical Analogue P
 | --- | --- | --- |
 | ![Red Earth](docs/images/cps3re.png) | ![JoJo's Venture](docs/images/cps3jojo.png) | ![Heritage for the Future](docs/images/cps3jojoba.png) |
 
-## What's new in v0.2.0
+## What's new in v0.3.0
+
+- **Better timing on the 96 MHz game clock** in 3rd Strike, 2nd Impact, JoJo's Venture and Heritage for the Future. Compared with v0.2.0, the total worst-case timing miss is down by about 63% and the worst single path improved from 2.08 ns to 1.65 ns. This gives more margin on slower or hotter units. It does not add features or change gameplay.
+- **New Generation and Red Earth** use the same FPGA build as v0.2.0.
+
+## What was new in v0.2.0
 
 - **Three more games:** Street Fighter III: 2nd Impact, JoJo's Venture and JoJo's Bizarre Adventure: Heritage for the Future.
 - **3rd Strike car bonus stage fixed.** The background and car no longer flicker while you hit the car.
@@ -38,12 +43,12 @@ All six games on Capcom's CPS-3 arcade hardware, played on a physical Analogue P
 
 ## Install
 
-1. Download **EmDav-CPS3-Pocket-v0.2.0.zip** from [Releases](https://github.com/emdavfpga-code/openFPGA-CPS3/releases) and extract it on your computer.
+1. Download **EmDav-CPS3-Pocket-v0.3.0.zip** from [Releases](https://github.com/emdavfpga-code/openFPGA-CPS3/releases) and extract it on your computer.
 2. Merge the **Cores**, **Platforms** and **Assets** folders into the root of your Pocket microSD. Keep **Tools/CPS3** on your computer. Pocket OS 1.1 or later is required.
 3. Build the game images from your own game and no-CD BIOS dumps with the included packer (below) and copy them to the folders in the table. The release contains no game ROMs, BIOS dumps or prepacked images.
 4. Eject the card safely, start the Pocket, and open **openFPGA → Arcade** or **Arcade Multi → Capcom CPS 3**. Press **Select** to insert a credit, then **Start**.
 
-**Upgrading from v0.1.0:** copy over the old files. The New Generation, Red Earth and 3rd Strike entries are replaced rather than duplicated, and your existing packed images still work.
+**Upgrading from v0.1.0 or v0.2.0:** copy over the old files. Existing entries are replaced rather than duplicated, and your existing packed images still work.
 
 ## Games and ROM filenames
 
@@ -85,7 +90,7 @@ Use the `-Game` value from the table for the other games. If your no-CD set alre
 
 ## Known issues
 
-- **One timing miss remains.** At Quartus's slow-silicon corners, the 96 MHz game clock misses its setup target by up to about 2.2 ns in both builds. All hold checks and the other clocks pass. The builds play correctly on the test Pocket, but another unit, or a hot one, could behave differently. Please report crashes or graphics corruption.
+- **One timing miss remains.** At Quartus's slow-silicon corners, the 96 MHz game clock misses its setup target by up to about 1.65 ns in the build used by 3rd Strike, 2nd Impact and the JoJo games, and by about 2.2 ns in the one used by New Generation and Red Earth. All hold checks and the other clocks pass. The builds play correctly on the test Pocket, but another unit, or a hot one, could behave differently. Please report crashes or graphics corruption.
 - **Settings and unlocks are not saved after power-off.** Test-menu changes and secret characters last for the session only.
 - **Keep the microSD inserted while playing.** 3rd Strike reads some graphics from the card during play.
 - **Sleep is not supported.**
@@ -100,6 +105,6 @@ Use the `-Game` value from the table for the other games. If your no-CD set alre
 
 ## Source and credits
 
-Each release includes **EmDav-CPS3-Source-v0.2.0.zip** with both Quartus projects, shared HDL, the build script and notices, and **SHA256SUMS.txt**. [Quartus build guide](docs/BUILD.md)
+Each release includes **EmDav-CPS3-Source-v0.3.0.zip** with both Quartus projects, shared HDL, the build script and notices, and **SHA256SUMS.txt**. [Quartus build guide](docs/BUILD.md)
 
 Pocket port and hardware testing by **EmDav**. The source derives from [javi-ivaj's CPS-3 FPGA project](https://github.com/javi-ivaj/cps3-fpga/tree/923d1ba3a60dbc17c196581a81f377588e194a7b), with JTFRAME by José Tejada (Jotego) and SH7604 work by Sergiy Dvodnenko (srg320). ROM set definitions follow [MAME](https://github.com/mamedev/mame). Licensed under GPL-3.0; third-party notices are in the source archive. The arcade games and their artwork belong to their respective rights holders.
