@@ -2,12 +2,12 @@
 
 Both Quartus projects target the Analogue Pocket Cyclone V 5CEBA4F23C8 and use the revision `ap_core`. The release builds used Quartus Prime Lite 23.1std.0 Build 991 with Cyclone V device support.
 
-| Project | Games using this build | v0.2.0 bitstream SHA-256 |
+| Project | Games using this build | v0.3.0 bitstream SHA-256 |
 | --- | --- | --- |
 | `test6/fpga/ap_core.qpf` | Street Fighter III: New Generation and Red Earth | `b046def8ba7e7ecb1d66bc294a1ec1e3150c1540b59b8092460625d3654a97d1` |
-| `third-strike/fpga/ap_core.qpf` | Street Fighter III: 2nd Impact, 3rd Strike, JoJo's Venture, JoJo: Heritage for the Future | `b61bf60162955f0f4341ea7ce7e20e64c3b2f8f253056f94c2f1f2b827699b01` |
+| `third-strike/fpga/ap_core.qpf` | Street Fighter III: 2nd Impact, 3rd Strike, JoJo's Venture, JoJo: Heritage for the Future | `7618618e25307982763cff77bb6d880fe5774d85a6350094fbaa1c459ba4d8ee` |
 
-Download and extract [the corresponding source archive](https://github.com/emdavfpga-code/openFPGA-CPS3/releases/download/v0.2.0/EmDav-CPS3-Source-v0.2.0.zip). Paths below are relative to its extracted source tree.
+Download and extract [the corresponding source archive](https://github.com/emdavfpga-code/openFPGA-CPS3/releases/download/v0.3.0/EmDav-CPS3-Source-v0.3.0.zip). Paths below are relative to its extracted source tree.
 
 ## Build
 
@@ -24,7 +24,16 @@ On Windows, `-QuartusBin` can point to your installation's `quartus/bin64` direc
 
 ## Timing status
 
-Both v0.2.0 builds miss setup on the 96 MHz game clock at the slow corners: -2.17 ns worst slack for `test6` and -2.08 ns for `third-strike`. Hold checks and the other clocks pass. Quartus therefore still prints "Timing requirements not met".
+Both builds miss setup on the 96 MHz game clock at the slow corners. Hold checks and the other clocks pass. Quartus therefore still prints "Timing requirements not met".
+
+| Build | Worst slack, slow 85C | Worst slack, slow 0C | Total negative slack, slow 85C |
+| --- | --- | --- | --- |
+| `third-strike` v0.2.0 | -2.08 ns | -1.91 ns | -1890 ns |
+| `third-strike` v0.3.0 | -1.65 ns | -1.47 ns | -698 ns |
+
+The `test6` build is unchanged from v0.2.0, with a worst slack of -2.17 ns.
+
+The v0.3.0 `third-strike` changes keep late accept and grant signals out of wide register enables and register slow-changing values. They cover the memory caches, the SDRAM burst controller, the external graphics controller, Character DMA and the sprite and tilemap walker. The fitter seed is set to 3 in `ap_core.qsf`.
 
 ## Port changes
 
