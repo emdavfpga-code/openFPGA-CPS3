@@ -1,80 +1,105 @@
 # Capcom CPS-3 for Analogue Pocket
 
-**Proof of Concept v0.1.0 · Pocket port by EmDav**
+**v0.2.0 · Pocket port by EmDav**
 
-Three games on Capcom’s CPS-3 arcade hardware have been played on a physical Analogue Pocket. Each has its own Arcade entry, assets folder and wolf card. New Generation and Red Earth share one FPGA build. The larger 3rd Strike image uses a separate memory implementation.
+All six games on Capcom's CPS-3 arcade hardware, played on a physical Analogue Pocket. Each game has its own entry under **Arcade**, and all six are also available from one launcher under **Arcade Multi → Capcom CPS 3**.
 
-| Street Fighter III: New Generation | Red Earth | Street Fighter III: 3rd Strike |
+| Street Fighter III: New Generation | Street Fighter III: 2nd Impact | Street Fighter III: 3rd Strike |
 | --- | --- | --- |
-| ![New Generation wolf card](docs/images/cps3sf1.png) | ![Red Earth wolf card](docs/images/cps3re.png) | ![3rd Strike wolf card](docs/images/cps3sf3.png) |
+| ![New Generation](docs/images/cps3sf1.png) | ![2nd Impact](docs/images/cps3sf2.png) | ![3rd Strike](docs/images/cps3sf3.png) |
+
+| Red Earth | JoJo's Venture | JoJo: Heritage for the Future |
+| --- | --- | --- |
+| ![Red Earth](docs/images/cps3re.png) | ![JoJo's Venture](docs/images/cps3jojo.png) | ![Heritage for the Future](docs/images/cps3jojoba.png) |
+
+## What's new in v0.2.0
+
+- **Three more games:** Street Fighter III: 2nd Impact, JoJo's Venture and JoJo's Bizarre Adventure: Heritage for the Future.
+- **3rd Strike car bonus stage fixed.** The background and car no longer flicker while you hit the car.
+- **Faster loading.** On the test Pocket, 3rd Strike loads in about 1 minute 43 seconds (previously about 2:04) and the JoJo games in about 1 minute 20 seconds.
+- **Cleaner loading screen and menus**, plus Test and Service cabinet buttons in Core Settings.
+- **Six-game launcher** under Arcade Multi.
+- **Timing cleanup.** Clock-domain crossing warnings were resolved. One timing miss remains; see Known issues.
 
 ## Pocket screenshots
 
-### Street Fighter III: 3rd Strike — Fight for the Future
-
-| Title screen | Alex vs. Dudley | Gameplay |
+| Street Fighter III: 2nd Impact | JoJo's Venture | JoJo: Heritage for the Future |
 | --- | --- | --- |
-| ![3rd Strike title screen](docs/screenshots/20261209_073628.png) | ![Alex and Dudley on the versus screen](docs/screenshots/20261209_073326.png) | ![Alex and Dudley fighting](docs/screenshots/20261209_073349.png) |
+| ![2nd Impact title](docs/screenshots/20261211_084251.png) | ![JoJo's Venture title](docs/screenshots/20261211_083027.png) | ![Heritage for the Future title](docs/screenshots/20261211_084006.png) |
+| ![2nd Impact fight](docs/screenshots/20261211_084306.png) | ![JoJo's Venture fight](docs/screenshots/20261211_083045.png) | ![Heritage for the Future fight](docs/screenshots/20261211_084017.png) |
 
-### Red Earth
-
-| Title screen | Character select | Gameplay |
+| Street Fighter III: 3rd Strike | 3rd Strike versus screen | 3rd Strike fight |
 | --- | --- | --- |
-| ![Red Earth title screen](docs/screenshots/20261209_073805.png) | ![Leo on the character selection screen](docs/screenshots/20261209_073818.png) | ![Leo fighting Hauzer](docs/screenshots/20261209_073839.png) |
+| ![3rd Strike title](docs/screenshots/20261209_073628.png) | ![Alex and Dudley versus screen](docs/screenshots/20261209_073326.png) | ![Alex and Dudley fighting](docs/screenshots/20261209_073349.png) |
+
+| Red Earth | Character select | Red Earth fight |
+| --- | --- | --- |
+| ![Red Earth title](docs/screenshots/20261209_073805.png) | ![Leo on the selection screen](docs/screenshots/20261209_073818.png) | ![Leo fighting Hauzer](docs/screenshots/20261209_073839.png) |
 
 ## Install
 
-1. Download **EmDav-CPS3-Pocket-v0.1.0.zip** from [Releases](https://github.com/emdavfpga-code/openFPGA-CPS3/releases). Extract it on your computer.
-2. Merge the extracted **Cores**, **Platforms** and **Assets** folders into the root of your Pocket microSD. Keep **Tools/CPS3** on your computer for packing images. These launchers require Pocket OS 1.1 or later.
-3. Build the game images from your own game and no-CD BIOS dumps using the included packer. Copy each image into its own folder below. The release contains no game ROMs, BIOS dumps or prepacked game images.
-4. Safely eject the card. For the first 3rd Strike test, fully power off the Pocket and turn it back on. Open **openFPGA → Arcade**, choose the game, and select its `.rom` file. Press **Select** to insert a credit, then **Start**.
+1. Download **EmDav-CPS3-Pocket-v0.2.0.zip** from [Releases](https://github.com/emdavfpga-code/openFPGA-CPS3/releases) and extract it on your computer.
+2. Merge the **Cores**, **Platforms** and **Assets** folders into the root of your Pocket microSD. Keep **Tools/CPS3** on your computer. Pocket OS 1.1 or later is required.
+3. Build the game images from your own game and no-CD BIOS dumps with the included packer (below) and copy them to the folders in the table. The release contains no game ROMs, BIOS dumps or prepacked images.
+4. Eject the card safely, start the Pocket, and open **openFPGA → Arcade** or **Arcade Multi → Capcom CPS 3**. Press **Select** to insert a credit, then **Start**.
+
+**Upgrading from v0.1.0:** copy over the old files. The New Generation, Red Earth and 3rd Strike entries are replaced rather than duplicated, and your existing packed images still work.
 
 ## Games and ROM filenames
 
-| Pocket game | Matching MAME parent / no-CD set | No-CD BIOS filename | Packed image on the card |
-| --- | --- | --- | --- |
-| Street Fighter III: New Generation (1997) | `sfiii.zip` / `sfiiin.zip` | `sfiii_asia_nocd.29f400.u2` | `Assets/cps3sf1/common/sfiii.rom` |
-| Red Earth (1996) | `redearth.zip` / `redearthn.zip` | `redearth_asia_nocd.29f400.u2` | `Assets/cps3re/common/redearth.rom` |
-| Street Fighter III: 3rd Strike – Fight for the Future (1999) | `sfiii3.zip` / `sfiii3n.zip` | `sfiii3_japan_nocd.29f400.u2` | `Assets/cps3sf3/common/sfiii3.rom` |
+| Game | `-Game` | No-CD set | Arcade entry image | Size in bytes |
+| --- | --- | --- | --- | --- |
+| Street Fighter III: New Generation (1997) | `sfiii` | `sfiiin` or `sfiiina` | `Assets/cps3sf1/common/sfiii.rom` | 46,661,664 |
+| Red Earth (1996) | `redearth` | `redearthn` | `Assets/cps3re/common/redearth.rom` | 46,661,664 |
+| Street Fighter III: 2nd Impact (1997) | `sfiii2` | `sfiii2n` | `Assets/cps3sf2/common/sfiii2.rom` | 84,410,400 |
+| Street Fighter III: 3rd Strike (1999) | `sfiii3` | `sfiii3n` | `Assets/cps3sf3/common/sfiii3.rom` | 84,410,400 |
+| JoJo's Venture (1998) | `jojo` | `jojonr2` | `Assets/cps3jojo/common/jojo.rom` | 84,410,400 |
+| JoJo: Heritage for the Future (1999) | `jojoba` | `jojobanr2` | `Assets/cps3jojoba/common/jojoba.rom` | 84,410,400 |
 
-The tested 3rd Strike set is the June 8, 1999 Japanese no-CD revision. Archive layouts vary across MAME collections. The packer identifies the required chips by SHA-1 and prints missing filenames and hashes before it writes an image. The full per-chip filenames, lengths and SHA-1 values are in `Tools/CPS3/cps3_sets.json`.
+For the six-game launcher, put the same images together in `Assets/cps3multi/common/`.
+
+Archive layouts and revisions vary across MAME collections. The packer identifies each chip by SHA-1 and lists anything missing before it writes an image. Full chip names and hashes are in `Tools/CPS3/cps3_sets.json`.
 
 ## Pack a game on Windows
 
-Open PowerShell in the extracted release folder. Substitute the paths to your archives. For example, to pack 3rd Strike:
+Open PowerShell in the extracted release folder and substitute your own paths:
 
 ```powershell
 $archives = @('C:\Roms\sfiii3n.zip', 'C:\Roms\sfiii3.zip')
 & .\Tools\CPS3\Pack-Cps3.ps1 -Game sfiii3 -Source $archives -OutputFile .\sfiii3.rom
 ```
 
-For New Generation use `-Game sfiii`; for Red Earth use `-Game redearth`. Change both the archive paths and output filename accordingly. Completed New Generation and Red Earth images are **46,661,664 bytes** each. 3rd Strike is **84,410,400 bytes**. If you already use a verified development build, you can copy its matching packed game file to the corresponding new folder.
+Use the `-Game` value from the table for the other games. If your no-CD set already contains every chip, one archive is enough. If Windows blocks the script, run `Set-ExecutionPolicy -Scope Process Bypass` in that window first.
 
 ## Controls
 
-| Pocket control | Arcade function |
-| --- | --- |
-| D-pad | Move / select |
-| A / B / X | Light / medium / heavy punch |
-| Y / L / R | Light / medium / heavy kick |
-| Select / Start | Insert credit / start |
+| Pocket | Street Fighter III, Red Earth | JoJo games |
+| --- | --- | --- |
+| D-pad | Move / select | Move / select |
+| A / B / X | Light / medium / heavy punch | Light / medium / heavy attack |
+| Y | Light kick | Stand |
+| L / R | Medium / heavy kick | Not used |
+| Select / Start | Insert credit / start | Insert credit / start |
 
-## Hardware and test coverage
+**Game test menu:** open **Core Settings → Cabinet buttons**, choose **Test pressed**, return to the game briefly, then set it back to **Released**.
 
-All three games were individually reported playable on Pocket. The 3rd Strike image also passed 41 chip-hash checks. A software reference reached a fight, and an RTL simulation booted the Japanese BIOS and executed the game program. These checks cover different parts of the port. Full-game completion, every matchup, long-session stability and operation across multiple Pocket units have not been certified. Timing closure remains open.
+## Known issues
 
-3rd Strike stores the program and lower 30 MiB of graphics in SDRAM, another 32 MiB of graphics in the Pocket’s two CellularRAM devices, and reads the final 2 MiB through a two-page SD cache. The same game image must remain available on the card while playing. The two smaller games use the shared SDRAM build.
+- **One timing miss remains.** At Quartus's slow-silicon corners, the 96 MHz game clock misses its setup target by up to about 2.2 ns in both builds. All hold checks and the other clocks pass. The builds play correctly on the test Pocket, but another unit, or a hot one, could behave differently. Please report crashes or graphics corruption.
+- **Settings and unlocks are not saved after power-off.** Test-menu changes and secret characters last for the session only.
+- **Keep the microSD inserted while playing.** 3rd Strike reads some graphics from the card during play.
+- **Sleep is not supported.**
+- **Test coverage is limited to one Pocket.** Every game has been played, but full completion, every matchup and long sessions have not been certified.
+- **2nd Impact:** leave Screen Mode at NORMAL. Widescreen output is not supported.
 
 ## Troubleshooting
 
-- **Missing required chips.** Supply the matching parent set and the no-CD BIOS set listed above. Compare the individual filenames and hashes against `cps3_sets.json`.
-- **The image does not appear.** Check the game’s assets folder, file extension and exact file size. Open the launcher for that specific game.
-- **A previous development build also appears.** The New Generation and Red Earth public entries use different platform IDs from the older shared CPS-3 launcher. Existing packed images can be copied into the new folders.
-- **Reporting a problem.** Include the Pocket OS version, game and region, release version, and where the problem happens. A title-screen, character-select or in-game screenshot helps identify the failing stage.
+- **Missing required chips.** Supply the matching parent set as well as the no-CD set, and compare hashes with `cps3_sets.json`.
+- **The image does not appear.** Check the assets folder, filename and exact size.
+- **Reporting a problem.** Include the Pocket OS version, game and region, release version, which launcher you used, and where the problem happens. A screenshot helps.
 
 ## Source and credits
 
-The [release downloads](https://github.com/emdavfpga-code/openFPGA-CPS3/releases) include **EmDav-CPS3-Source-v0.1.0.zip**, containing both Quartus projects, shared HDL, build scripts and notices, and **SHA256SUMS.txt** for the two downloads. [Quartus build guide](docs/BUILD.md)
+Each release includes **EmDav-CPS3-Source-v0.2.0.zip** with both Quartus projects, shared HDL, the build script and notices, and **SHA256SUMS.txt**. [Quartus build guide](docs/BUILD.md)
 
-Pocket port and hardware testing by **EmDav**. The source derives from [javi-ivaj’s CPS-3 FPGA project](https://github.com/javi-ivaj/cps3-fpga/tree/923d1ba3a60dbc17c196581a81f377588e194a7b), with JTFRAME by José Tejada (Jotego) and SH7604 work by Sergiy Dvodnenko (srg320). The source archive includes the applicable third-party notices. The arcade games and their artwork belong to their respective rights holders.
-
+Pocket port and hardware testing by **EmDav**. The source derives from [javi-ivaj's CPS-3 FPGA project](https://github.com/javi-ivaj/cps3-fpga/tree/923d1ba3a60dbc17c196581a81f377588e194a7b), with JTFRAME by José Tejada (Jotego) and SH7604 work by Sergiy Dvodnenko (srg320). ROM set definitions follow [MAME](https://github.com/mamedev/mame). Licensed under GPL-3.0; third-party notices are in the source archive. The arcade games and their artwork belong to their respective rights holders.
