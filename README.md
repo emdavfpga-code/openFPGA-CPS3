@@ -108,3 +108,9 @@ Use the `-Game` value from the table for the other games. If your no-CD set alre
 Each release includes **EmDav-CPS3-Source-v0.3.0.zip** with both Quartus projects, shared HDL, the build script and notices, and **SHA256SUMS.txt**. [Quartus build guide](docs/BUILD.md)
 
 Pocket port and hardware testing by **EmDav**. The source derives from [javi-ivaj's CPS-3 FPGA project](https://github.com/javi-ivaj/cps3-fpga/tree/923d1ba3a60dbc17c196581a81f377588e194a7b), with JTFRAME by José Tejada (Jotego) and SH7604 work by Sergiy Dvodnenko (srg320). ROM set definitions follow [MAME](https://github.com/mamedev/mame). Licensed under GPL-3.0; third-party notices are in the source archive. The arcade games and their artwork belong to their respective rights holders.
+
+## Support
+
+This core is free and always will be. If you'd like to support my Pocket porting work, you can [buy me a coffee](https://buymeacoffee.com/emdavfpgav).
+
+<a href="https://buymeacoffee.com/emdavfpgav"><img src="https://raw.githubusercontent.com/emdavfpga-code/openFPGA-Battletoads/1a2ee0d9f5565688d263b91995d32ef1c2679331/docs/images/buy-me-a-coffee-qr.png" alt="Buy Me a Coffee QR code" width="180"></a>
